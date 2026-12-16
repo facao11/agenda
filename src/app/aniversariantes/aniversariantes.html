@@ -1,0 +1,15 @@
+<div class="card shadow-sm">
+  <div class="card-header fw-semibold">
+    🎂 Aniversariantes de {{ hoje | date: 'MMMM' }}
+  </div>
+  <ul class="list-group list-group-flush">
+    @for (c of obterAniversariantes(); track c.email) {
+      <li class="list-group-item d-flex justify-content-between">
+        <span>{{ c.nome }}</span>
+        <span class="text-body-secondary">{{ c.aniversario | date: 'dd/MM' }}</span>
+      </li>
+    } @empty {
+      <li class="list-group-item text-body-secondary">Ninguém faz aniversário este mês.</li>
+    }
+  </ul>
+</div>
